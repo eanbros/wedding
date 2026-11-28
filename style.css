@@ -1,0 +1,368 @@
+/* ===========================================================
+   Khmer Wedding Invitation — plain CSS
+   Change the colours below to restyle the whole invitation.
+   =========================================================== */
+
+:root {
+  --bg: oklch(0.3 0.11 22);             /* deep red silk */
+  --page-bg: oklch(0.25 0.09 22);       /* darker red behind the card */
+  --text: oklch(0.95 0.04 85);          /* cream text */
+  --muted: oklch(0.9 0.04 80);          /* soft cream text */
+  --gold: oklch(0.8 0.13 85);           /* gold */
+  --gold-70: oklch(0.8 0.13 85 / 0.7);
+  --gold-60: oklch(0.8 0.13 85 / 0.6);
+  --gold-50: oklch(0.8 0.13 85 / 0.5);
+  --gold-40: oklch(0.8 0.13 85 / 0.4);
+  --name: oklch(0.88 0.12 88);          /* light gold for names */
+  --gradient-gold: linear-gradient(135deg, oklch(0.8 0.12 85), oklch(0.62 0.12 65));
+  --shadow-soft: 0 12px 30px -12px oklch(0.4 0.1 40 / 0.35);
+  --radius-card: 18px;
+  --radius-box: 14px;
+
+  --font-title: "Moul", serif;
+  --font-body: "Hanuman", serif;
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+ol { list-style: none; }
+h1 { font-size: inherit; font-weight: inherit; }
+
+body {
+  min-height: 100vh;
+  background: var(--page-bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  /* line-height: 1.5; */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Layout ---------- */
+.invite {
+  max-width: 448px;
+  margin: 0 auto;
+  box-shadow: var(--shadow-soft);
+}
+
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 80px 0;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse at center, transparent 30%, oklch(0.18 0.08 22 / 0.7)),
+    url("images/silk-bg.jpg");
+  background-size: cover, 320px;
+}
+
+.content {
+  position: relative;
+  padding: 0 32px;
+  text-align: center;
+}
+
+/* Gold double frame */
+.frame { position: absolute; pointer-events: none; }
+.frame-outer { inset: 12px; border: 2px solid var(--gold-70); }
+.frame-inner { inset: 20px; border: 1px solid var(--gold-40); }
+
+/* Kbach corner ornaments */
+.corner { position: absolute; z-index: 10; width: 96px; pointer-events: none; }
+.corner-tl { left: 4px; top: 4px; }
+.corner-tr { right: 4px; top: 4px; transform: scaleX(-1); }
+.corner-bl { left: 4px; bottom: 4px; transform: scaleY(-1); }
+.corner-br { right: 4px; bottom: 4px; transform: scale(-1); }
+
+.ornament { width: 256px; margin: 8px auto; }
+
+/* ---------- Text ---------- */
+.moul { font-family: var(--font-title); }
+
+.gold-shine {
+  background-image: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.15));
+}
+
+.gold  { color: var(--gold); }
+.muted { color: var(--muted); }
+
+.fs-xs  { 
+  font-size: 12px; 
+  /* line-height: 16px;  */
+}
+.fs-sm  { 
+  font-size: 14px; 
+  /* line-height: 20px;  */
+}
+.fs-lg  { 
+  font-size: 18px; 
+  /* line-height: 28px;  */
+}
+.fs-xl  { 
+  font-size: 20px; 
+  /* line-height: 28px;  */
+}
+.fs-2xl { 
+  font-size: 24px; 
+  /* line-height: 32px;  */
+}
+.fs-3xl { 
+  font-size: 30px; 
+  /* line-height: 36px;  */
+}
+/* .loose  { 
+  line-height: 2; 
+} */
+
+.mt-8  { margin-top: 8px; }
+.mt-24 { margin-top: 24px; }
+.mt-32 { margin-top: 32px; }
+
+/* ---------- Welcome ---------- */
+.photo-arch {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  margin: 0 auto;
+  object-fit: cover;
+  border: 4px solid var(--gold);
+  border-radius: 9999px 9999px 0 0;
+  box-shadow: var(--shadow-soft);
+}
+
+/* ---------- Details ---------- */
+.date-card {
+  padding: 20px;
+  border: 1px solid var(--gold-50);
+  border-radius: var(--radius-card);
+  background: oklch(0.25 0.09 22 / 0.5);
+  box-shadow: var(--shadow-soft);
+}
+.date-card .date { margin: 8px 0; }
+
+.parents {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 24px;
+}
+.parent-box {
+  padding: 12px;
+  border: 1px solid var(--gold-40);
+  border-radius: var(--radius-box);
+}
+.parent-names { margin-top: 4px; font-weight: 700; color: var(--name); }
+
+.timeline {
+  margin-top: 32px;
+  padding-left: 20px;
+  border-left: 2px solid var(--gold-60);
+  text-align: left;
+}
+.timeline li { position: relative; }
+.timeline li + li { margin-top: 16px; }
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -27px;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.timeline .time  { 
+  font-size: 12px; 
+  /* line-height: 16px;  */
+  color: var(--gold); 
+}
+.timeline .event { font-weight: 700; color: var(--name); }
+
+/* ---------- Photos ---------- */
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.gallery img {
+  width: 100%;
+  object-fit: cover;
+  border: 2px solid var(--gold);
+  border-radius: var(--radius-card);
+}
+.gallery-wide { grid-column: span 2; box-shadow: var(--shadow-soft); }
+.gallery-tall { aspect-ratio: 3 / 4; }
+.quote { margin-top: 24px; font-style: italic; }
+
+/* ---------- Location ---------- */
+.venue {
+  width: 100%;
+  object-fit: cover;
+  border: 2px solid var(--gold);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+}
+.map-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 12px 32px;
+  border-radius: 9999px;
+  background-image: var(--gradient-gold);
+  color: var(--page-bg);
+  font-weight: 700;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s ease;
+}
+.map-button:hover { transform: translateY(-2px); }
+
+/* ---------- Thank you ---------- */
+.thanks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 24px;
+}
+.photo-round {
+  width: 192px;
+  height: 192px;
+  object-fit: cover;
+  border: 4px solid var(--gold);
+  border-radius: 50%;
+  box-shadow: var(--shadow-soft);
+}
+
+/* ---------- Animation ---------- */
+.fade-up { animation: fadeUp 0.9s ease both; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ===========================================================
+   Opening (welcome) screen — index.html
+   =========================================================== */
+.cover { position: relative; overflow: hidden; }
+
+.sparkles { position: absolute; inset: 0; z-index: 20; pointer-events: none; }
+.sparkle {
+  position: absolute;
+  bottom: -10px;
+  border-radius: 9999px;
+  background: var(--gold);
+  box-shadow: 0 0 8px 2px oklch(0.8 0.13 85 / 0.6);
+  opacity: 0;
+  animation: sparkleRise 7s linear infinite;
+}
+
+/* Round couple photo with spinning gold ring */
+.cover-photo { position: relative; width: 224px; height: 224px; margin: 16px auto 0; }
+.cover-ring {
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--gold), transparent 25%, var(--gold) 50%, transparent 75%, var(--gold));
+  animation: spin 14s linear infinite;
+}
+.cover-ring-gap { position: absolute; inset: -4px; border-radius: 50%; background: var(--page-bg); }
+.cover-photo img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  border: 4px solid var(--gold);
+  border-radius: 50%;
+  box-shadow: var(--shadow-soft);
+}
+
+/* Glowing, shining button */
+.btn-open {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 32px;
+  border-radius: 9999px;
+  background-image: var(--gradient-gold);
+  color: var(--page-bg);
+  font-weight: 700;
+  cursor: pointer;
+  animation: glowPulse 2.4s ease-in-out infinite;
+  transition: transform 0.2s ease;
+}
+.btn-open:hover { transform: translateY(-2px) scale(1.03); }
+.btn-open:active { transform: scale(0.97); }
+.btn-open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, oklch(1 0 0 / 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+.hint {
+  margin-top: 16px;
+  font-size: 12px;
+  /* line-height: 16px; */
+  color: var(--gold);
+  animation: hintBlink 2s ease-in-out infinite;
+}
+
+/* Opening effect after tapping the button */
+.cover-exit { animation: coverExit 0.9s ease forwards; }
+.cover-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at center, oklch(0.9 0.1 85 / 0.9), oklch(0.8 0.13 85 / 0.4) 40%, transparent 75%);
+  transition: opacity 0.9s ease;
+}
+.cover-flash.is-on { opacity: 1; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes sparkleRise {
+  0%   { transform: translateY(0) scale(0.6); opacity: 0; }
+  15%  { opacity: 1; }
+  100% { transform: translateY(-95vh) scale(1.1); opacity: 0; }
+}
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 0 0 oklch(0.8 0.13 85 / 0.55), var(--shadow-soft); }
+  50%      { box-shadow: 0 0 0 12px oklch(0.8 0.13 85 / 0), var(--shadow-soft); }
+}
+@keyframes shimmer {
+  0%, 55% { transform: translateX(-120%); }
+  100%    { transform: translateX(120%); }
+}
+@keyframes hintBlink {
+  0%, 100% { opacity: 0.4; }
+  50%      { opacity: 1; }
+}
+@keyframes coverExit {
+  to { opacity: 0; transform: scale(1.08); filter: blur(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sparkle, .cover-ring, .btn-open, .btn-open::after, .hint { animation: none; }
+}
+
+/* Host contact numbers */
+.contact { margin-top: 1.5rem; }
+.contact-title { font-family: "Moul", serif; font-size: 1rem; background-image: var(--gradient-gold); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.contact-phones { margin-top: .5rem; font-size: 1.125rem; font-weight: 700; color: var(--name); }
+.contact-phones a { color: inherit; text-decoration: none; }
+.contact-phones a:hover { text-decoration: underline; }
